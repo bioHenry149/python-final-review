@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python期末通关手册 V4｜知识精讲与题库</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#182230;--muted:#64748b;--line:#e4e9f1;--blue:#315efb;--soft:#edf2ff;--green:#16845b;--amber:#a56608;--red:#b42318}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif}header{background:linear-gradient(120deg,#172554,#315efb);color:white;padding:30px max(20px,calc((100% - 1120px)/2))}h1{font-size:29px;margin:7px 0}.muted,small{color:var(--muted)}header p{color:#dbe5ff;margin:6px 0}main{max-width:1120px;margin:22px auto;padding:0 16px 60px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.stat,.panel,.q{background:white;border:1px solid var(--line);border-radius:14px;padding:15px}.stat b{display:block;font-size:22px}.layout{display:grid;grid-template-columns:215px 1fr;gap:15px;margin-top:15px}.side{align-self:start;position:sticky;top:12px}.side button{display:block;width:100%;text-align:left;padding:9px 10px;border:0;background:none;border-radius:8px;font:inherit;cursor:pointer}.side button.active{background:var(--soft);color:var(--blue);font-weight:700}.section{display:none}.section.active{display:block}h2{font-size:21px;margin:0 0 8px}.q{margin:11px 0}.qtop{display:flex;justify-content:space-between;gap:8px;align-items:center}.level{font-size:11px;background:#edf2ff;color:#315efb;border-radius:20px;padding:2px 8px}.code{white-space:pre-wrap;overflow:auto;background:#111827;color:#e5edf9;border-radius:9px;padding:12px;font:13px/1.6 Consolas,monospace;margin:8px 0}.opts label{display:block;padding:6px 8px;border-radius:7px;cursor:pointer}.opts label:hover{background:#f5f7fb}.action{border:0;background:var(--blue);color:white;padding:8px 12px;border-radius:8px;cursor:pointer;font-weight:600;margin-top:8px}.secondary{background:var(--soft);color:var(--blue)}.feedback{font-size:13px;margin-top:7px;font-weight:600}.explain{display:none;background:#f8fafc;border-left:3px solid #9aaac0;padding:9px 11px;border-radius:7px;margin-top:8px;font-size:13px}.explain.show{display:block}textarea{width:100%;min-height:78px;border:1px solid #cbd5e1;border-radius:8px;padding:10px;font:13px/1.5 Consolas,monospace}.progress{height:8px;background:#e9edf4;border-radius:9px;overflow:hidden;margin:9px 0}.progress div{height:100%;width:0;background:var(--blue)}.note{padding:10px 12px;background:#f8fafc;border-radius:8px;color:#536174;font-size:13px;margin:10px 0}.checkrow{padding:8px 0;border-bottom:1px solid var(--line)}footer{font-size:12px;color:var(--muted);margin-top:18px}@media(max-width:740px){.layout{grid-template-columns:1fr}.side{position:static;display:flex;overflow:auto}.side button{white-space:nowrap;width:auto}.stats{grid-template-columns:1fr 1fr}h1{font-size:24px}}
+.q h3{margin:14px 0 5px;font-size:15px}.q p{margin:7px 0}.explain input{margin-right:6px}
+body{font-size:16px}.checkrow{display:block}.side button{font-size:15px;min-height:44px}textarea{font-size:16px} @media(max-width:740px){.side{position:sticky;top:0;z-index:4;background:white;box-shadow:0 3px 12px #18223012}.qtop{align-items:flex-start}.level{flex-shrink:0}} </style></head><body>
+<header><div style="font-size:12px;letter-spacing:.12em;opacity:.8">GUANGZHOU MEDICAL UNIVERSITY · PYTHON FINAL</div><h1>Python 期末通关手册</h1><p>V4 · 知识讲解 + 60题题库｜先讲概念、示例、运行结果和易错点，再进行分层训练。</p></header>
+<main>
+<div class="stats"><div class="stat"><b>60题</b><small>题库练习总量</small></div><div class="stat"><b>30题</b><small>四选一选择题</small></div><div class="stat"><b>30题</b><small>编程 / 填空 / 解释</small></div><div class="stat"><b>三级</b><small>基础 · 进阶 · 综合</small></div></div>
+<div class="layout"><nav class="panel side">
+<button class="active" data-tab="home">使用说明</button><button data-tab="knowledge">知识点精讲</button><button data-tab="mc">选择题（30题）</button><button data-tab="list">列表编程（10题）</button><button data-tab="dict">字典与组合类型（5题）</button><button data-tab="func">函数编程（10题）</button><button data-tab="numpy">NumPy解释（5题）</button><button data-tab="check">掌握情况</button></nav><div>
+<section id="home" class="section active"><div class="panel"><h2>这版按你的意见改了</h2><ul><li>新增“知识点精讲”：按概念解释、最小示例、运行结果、使用场景、易错点和自检组织。</li><li>选择题全部采用考试形式：A、B、C、D四个选项，单选。</li><li>题量扩充到60题：30道选择题 + 30道编程、填空和代码解释题。</li><li>每道选择题都有选项反馈和解析；编程题参考答案默认折叠。</li><li>题目分基础、进阶、综合，避免一上来就被难题劝退。</li></ul><div class="note">说明：这60题是根据目前已知的课程内容与题型制作的原创训练题，不是老师原题，也不代表押题。老师原始练习和明确考试范围仍然优先。</div></div>
+<div class="panel" style="margin-top:12px"><h3>推荐做法</h3><p>选择题先独立选，再看解析；编程题先在 PyCharm 写，运行后再对照参考答案。做错的题不要只记答案，要说清楚错因。</p><p><b>难度目标：</b>基础题稳定正确；进阶题能独立完成；综合题能拆步骤，不要求第一次就写得很快。</p></div></section>
+
+<section id="knowledge" class="section">
+<div class="panel"><h2>知识点精讲</h2>
+<p>这一部分模仿原学习笔记的组织方式：先解释“是什么、为什么”，再看最小代码示例、运行结果、实际用途和易错点。建议每次只学一个小节，学完再做对应题目。</p>
+<div class="note">范围提醒：以下围绕目前已知的列表、字典、函数、循环和 NumPy 题型组织。模块、文件、类、Pandas、Matplotlib 等内容不因为出现在通用笔记里就自动列为必考；是否复习以老师讲授和考试通知为准。</div>
+</div>
+
+<div class="q">
+<div class="qtop"><b>01｜先理解程序怎么执行：变量、判断与循环</b><span class="level">基础支撑</span></div>
+<h3>变量：给数据贴一个名字</h3>
+<p>变量可以理解为一个指向数据的名字。执行 <code>score = 88</code>，就是让名字 score 指向整数对象 88。之后使用 score，程序就能找到这个值。</p>
+<div class="code">score = 88
+score = score + 5
+print(score)</div>
+<p><b>运行结果：</b>93</p>
+<p>第二行不是数学方程，而是先计算右边的 score + 5，再把新结果重新赋给 score。</p>
+<h3>判断：if 决定是否执行一段代码</h3>
+<div class="code">score = 85
+if score >= 60:
+    print("及格")
+else:
+    print("不及格")</div>
+<p><b>运行结果：</b>及格</p>
+<p>冒号后面缩进的代码属于对应分支。条件为 True 才执行 if 块；否则执行 else 块。</p>
+<h3>循环：重复处理一批数据</h3>
+<div class="code">nums = [10, 20, 30]
+for i in nums:
+    print(i)</div>
+<p><b>运行结果：</b>依次输出 10、20、30。</p>
+<p><code>for i in nums</code> 的意思是：每轮从 nums 中取出一个元素，暂时放到 i，再执行循环体。这里的 i 是当前元素，不是自动生成的下标。</p>
+<div class="note"><b>range 的边界：</b><code>range(1, 5)</code> 产生 1、2、3、4，不包含5。写循环前先确认起点、终点和步长。</div>
+<h3>什么时候用在哪？</h3>
+<p>if 负责筛选条件；for 负责逐个处理数据。列表统计题经常把它们组合起来：先遍历每个元素，再判断它是否符合要求，符合时累加或计数。</p>
+<div class="explain show"><b>易错提醒</b><br>① 冒号不能漏；② 缩进要一致；③ <code>=</code> 是赋值，<code>==</code> 才是比较；④ <code>range(5)</code> 不会包含5；⑤ while 循环要确保条件变量会更新，避免死循环。</div>
+</div>
+
+<div class="q">
+<div class="qtop"><b>02｜列表：把一批有顺序的数据放在一起</b><span class="level">重点</span></div>
+<h3>列表是什么？</h3>
+<p>列表（list）是一种有序、可修改的数据容器。它可以保存多个元素，元素可以通过位置（索引）访问，也可以在原列表上增加、删除或修改。</p>
+<div class="code">scores = [78, 91, 85, 66]
+print(scores[0])
+print(scores[-1])</div>
+<p><b>运行结果：</b>78；66</p>
+<p>索引从0开始：第一个元素索引是0，最后一个元素可以用 -1 表示。</p>
+<h3>索引与切片</h3>
+<p>索引取一个元素；切片取一段元素。切片格式是 <code>列表[开始:结束:步长]</code>，遵循“左边包含、右边不包含”。</p>
+<div class="code">a = [10, 20, 30, 40, 50]
+print(a[1:4])
+print(a[::2])
+print(a[::-1])</div>
+<p><b>运行结果：</b>[20, 30, 40]；[10, 30, 50]；[50, 40, 30, 20, 10]</p>
+<h3>增删改查常用操作</h3>
+<div class="code">a = [10, 20, 30]
+a[1] = 99       # 修改索引1的元素
+a.append(40)    # 在末尾追加一个元素
+a.insert(1, 15) # 在索引1的位置插入
+a.pop()         # 删除并返回最后一个元素
+del a[0]        # 按索引删除</div>
+<p><code>append(x)</code> 是追加一个元素；<code>extend(iterable)</code> 是把另一个可迭代对象中的元素逐个加进来；<code>pop(i)</code> 删除并返回指定索引的元素；<code>remove(x)</code> 删除第一个值等于 x 的元素。</p>
+<h3>遍历、累加与计数</h3>
+<div class="code">nums = [3, 5, 7]
+total = 0
+count = 0
+for i in nums:
+    total += i
+    if i > 4:
+        count += 1
+print(total, count)</div>
+<p><b>运行结果：</b>15 2</p>
+<p><code>total += i</code> 是把当前元素加进总和；<code>count += 1</code> 是每遇到一个符合条件的元素，就把次数加1。两者不能混淆。</p>
+<h3>最大值与最小值的比较思路</h3>
+<div class="code">nums = [72, 85, 91, 68]
+max_num = nums[0]
+for i in nums:
+    if i > max_num:
+        max_num = i
+print(max_num)</div>
+<p><b>思路：</b>先把第一个元素当作暂定最大值；逐个比较；发现更大的元素，就更新 max_num。找最小值时，把 <code>&gt;</code> 改成 <code>&lt;</code>，变量名也改为 min_num。</p>
+<h3>列表赋值与拷贝</h3>
+<div class="code">a = [1, 2, 3]
+b = a
+b[0] = 99
+print(a)</div>
+<p><b>运行结果：</b>[99, 2, 3]</p>
+<p><code>b = a</code> 没有复制出新列表，而是让 a、b 两个名字指向同一个列表对象。若想得到独立副本，可以用 <code>b = a.copy()</code> 或 <code>b = a[:]</code>。</p>
+<div class="explain show"><b>常见易错点</b><br>① 切片右端点不包含；② 列表索引从0开始；③ append 和 extend 不一样；④ remove 按值删除，pop 默认按最后一个位置删除；⑤ <code>b = a</code> 是共享同一个列表，不是复制；⑥ 相邻比较 <code>a[i]</code> 和 <code>a[i+1]</code> 时，循环通常写 <code>range(len(a)-1)</code>，否则最后一次会越界。</div>
+</div>
+
+<div class="q">
+<div class="qtop"><b>03｜字典：用“键”找到对应的“值”</b><span class="level">重点辅助</span></div>
+<h3>字典是什么？</h3>
+<p>字典（dict）保存一组键值对。键用来定位，值保存对应信息。比如科室名称是键，出现次数是值。</p>
+<div class="code">student = {"name": "Alice", "age": 20}
+print(student["name"])
+student["age"] = 21
+print(student)</div>
+<p><b>运行结果：</b>Alice；{'name': 'Alice', 'age': 21}</p>
+<h3>判断键是否存在</h3>
+<div class="code">scores = {"语文": 88}
+if "数学" not in scores:
+    scores["数学"] = 0</div>
+<p><code>key in dict</code> 检查的是键是否存在，不是检查某个值是否存在。访问不存在的键时，直接写 <code>dict[key]</code> 会产生 KeyError；也可以使用 <code>dict.get(key, 默认值)</code> 安全取值。</p>
+<h3>遍历字典</h3>
+<div class="code">counts = {"内科": 3, "外科": 2}
+for s in counts:
+    print(s, counts[s])</div>
+<p><b>运行结果：</b>依次输出内科 3、外科 2。</p>
+<p>直接 <code>for s in counts</code> 默认遍历键。<code>counts[s]</code> 才是这个键对应的值；<code>counts.values()</code> 遍历值；<code>counts.items()</code> 遍历键和值组成的二元组。</p>
+<h3>字典计数模板</h3>
+<div class="code">departments = ["内科", "外科", "内科", "儿科", "内科"]
+counts = {}
+for s in departments:
+    if s not in counts:
+        counts[s] = 1
+    else:
+        counts[s] += 1
+print(counts)</div>
+<p><b>运行结果：</b>{'内科': 3, '外科': 1, '儿科': 1}</p>
+<p>第一次遇到某个科室，就先创建键并设为1；以后再遇到，就把对应次数加1。注意：s 是“内科”这样的文字，<code>counts[s]</code> 才是数字次数。</p>
+<div class="explain show"><b>常见易错点</b><br>① 字典通过键取值，不是用数字下标；② <code>if s not in counts</code> 检查键是否存在；③ <code>counts[s] += 1</code> 更新对应键的次数；④ 不要把键变量 s 和数值 counts[s] 混为一谈。</div>
+</div>
+
+<div class="q">
+<div class="qtop"><b>04｜函数：把一段代码包装成可以重复使用的工具</b><span class="level">核心重点</span></div>
+<h3>为什么需要函数？</h3>
+<p>当一段逻辑需要反复使用时，可以把它定义成函数。函数让程序分块、更容易阅读和测试。定义函数时使用 <code>def</code>，调用时写函数名并传入数据。</p>
+<div class="code">def calc_total(a, b):
+    total = a + b
+    return total
+
+result = calc_total(12, 18)
+print(result)</div>
+<p><b>运行结果：</b>30</p>
+<p>定义阶段只是告诉 Python 这个函数如何工作；真正调用 <code>calc_total(12, 18)</code> 时，函数体才执行。12传给参数a，18传给参数b。</p>
+<h3>参数、实参与返回值</h3>
+<p>定义函数时括号里的变量叫形参；调用函数时实际传进去的数据叫实参。<code>return</code> 把函数计算结果交还给调用处。</p>
+<div class="code">def double(x):
+    return x * 2
+
+answer = double(7)
+print(answer)</div>
+<p><b>运行结果：</b>14</p>
+<h3>print 和 return 有什么区别？</h3>
+<div class="code">def show_sum(a, b):
+    print(a + b)
+
+def get_sum(a, b):
+    return a + b
+
+x = show_sum(2, 3)
+y = get_sum(2, 3)
+print("x =", x, "y =", y)</div>
+<p><b>运行结果：</b>先显示5；随后显示 x = None y = 5。</p>
+<p><code>print</code> 负责把内容显示出来；<code>return</code> 把结果交给调用处继续使用。函数没有写 return 时，默认返回 None。return 一旦执行，当前函数立即结束。</p>
+<h3>函数里的循环与判断</h3>
+<div class="code">def count_even(nums):
+    count = 0
+    for i in nums:
+        if i % 2 == 0:
+            count += 1
+    return count
+
+print(count_even([3, 4, 8, 9]))</div>
+<p><b>运行结果：</b>2</p>
+<p>理解顺序：接收列表 → 初始化计数器 → 遍历每个元素 → 判断是否为偶数 → 符合时计数加1 → 循环结束后返回次数。</p>
+<h3>return 的缩进位置</h3>
+<p>如果 return 缩进在 for 循环里面，函数可能第一次循环就提前结束，只检查了第一个元素。要等所有元素都处理完，return 通常应与 for 对齐。</p>
+<h3>多个返回值</h3>
+<div class="code">def get_max_min(nums):
+    return max(nums), min(nums)
+
+a, b = get_max_min([8, 3, 12, 5])
+print(a, b)</div>
+<p><b>运行结果：</b>12 3</p>
+<p>函数写多个返回值时，Python 会把它们打包成元组；调用处可以按顺序用多个变量接收，这叫解包。</p>
+<h3>局部变量与外部变量</h3>
+<p>在函数内部创建的变量通常是局部变量，只在函数内部使用。外部不能直接访问函数内部的局部变量。因此统计题里的 count 通常在函数内初始化，并通过 return 把结果返回。</p>
+<div class="explain show"><b>常见易错点</b><br>① def 是定义，函数名加括号才是调用；② 实参按顺序传给形参；③ print 不等于 return；④ 没有 return 时默认返回 None；⑤ return 放在循环内部可能提前结束；⑥ 函数内部要使用传入的参数名，别误写成外部变量名；⑦ 赋值方向要正确，例如更新最大值是 <code>max_num = i</code>，不是 <code>i = max_num</code>。</div>
+</div>
+
+<div class="q">
+<div class="qtop"><b>05｜NumPy：面向数组的数值计算工具</b><span class="level">明确题型</span></div>
+<h3>NumPy 是什么？</h3>
+<p>NumPy 是 Python 中常用的数值计算库，核心对象是 ndarray（数组）。与普通列表相比，NumPy 数组适合对一批数值整体进行运算。</p>
+<div class="code">import numpy as np
+scores = np.array([78, 91, 85, 66])
+print(scores + 5)
+print(scores.mean())</div>
+<p><b>运行结果：</b>[83 96 90 71]；80.0</p>
+<p>普通列表的 <code>+</code> 通常用于拼接；NumPy 数组加上数字5，会对每个元素分别加5。这种对整组数据逐元素执行运算的方式叫向量化运算。</p>
+<h3>创建数组与查看形状</h3>
+<div class="code">a = np.array([1, 2, 3])
+b = np.array([[1, 2, 3], [4, 5, 6]])
+print(a.shape)
+print(b.shape)
+print(b.ndim)</div>
+<p><b>运行结果：</b>(3,)；(2, 3)；2</p>
+<p><code>shape</code> 表示各维度的长度；(2,3) 表示2行3列。<code>ndim</code> 表示数组有几个维度，因此 b.ndim 是2。</p>
+<h3>二维数组的行、列与单个元素</h3>
+<div class="code">scores = np.array([[78, 91, 85], [66, 88, 92]])
+print(scores[0])
+print(scores[:, 0])
+print(scores[0, 1])</div>
+<p><b>运行结果：</b>[78 91 85]；[78 66]；91</p>
+<p><code>scores[0]</code> 取第一行；<code>scores[:, 0]</code> 取所有行的第一列；<code>scores[0, 1]</code> 取第一行第二列。索引仍然从0开始。</p>
+<h3>常见统计方法</h3>
+<p><code>sum()</code> 求和，<code>mean()</code> 求平均值，<code>max()</code> 求最大值，<code>min()</code> 求最小值。注意它们可以写成数组的方法，例如 scores.mean()，也可以使用 NumPy 函数 np.mean(scores)。</p>
+<h3>axis 的含义（仅在老师涉及时重点掌握）</h3>
+<p>对于二维数组，<code>axis=0</code> 表示沿着行方向汇总，结果对应每一列；<code>axis=1</code> 表示沿着列方向汇总，结果对应每一行。记忆方法：axis=0 得到列结果，axis=1 得到行结果。</p>
+<div class="code">scores = np.array([[78, 91, 85], [66, 88, 92]])
+print(scores.sum(axis=0))
+print(scores.sum(axis=1))</div>
+<p><b>运行结果：</b>[144 179 177]；[254 246]</p>
+<div class="explain show"><b>常见易错点</b><br>① 列表和 NumPy 数组的加法含义不同；② shape 的 (2,3) 是2行3列；③ 二维索引先写行再写列；④ 切片仍然左闭右开；⑤ axis=0 得到每列汇总，axis=1 得到每行汇总。若老师没有讲 axis 或布尔筛选，不需要擅自扩大考试范围。</div>
+</div>
+
+<div class="q">
+<div class="qtop"><b>06｜章节自检：合上笔记，试着讲给自己听</b><span class="level">学习验收</span></div>
+<p>下面每项都能不看代码讲清楚，再勾选。只“看懂”不等于已经掌握。</p>
+<div class="explain show">
+<label><input type="checkbox"> 我能解释列表索引从0开始，以及切片为什么不包含右端点。</label><br>
+<label><input type="checkbox"> 我能区分 append、extend、insert、pop、remove 和 del。</label><br>
+<label><input type="checkbox"> 我能解释 total += i 和 count += 1 的区别。</label><br>
+<label><input type="checkbox"> 我能解释 b = a 为什么会让两个名字共享同一个列表。</label><br>
+<label><input type="checkbox"> 我能解释字典里的键、值，以及为什么用 counts[s] 读取次数。</label><br>
+<label><input type="checkbox"> 我能区分函数定义、函数调用、形参和实参。</label><br>
+<label><input type="checkbox"> 我能说清 print 与 return 的区别，并把 return 放在正确位置。</label><br>
+<label><input type="checkbox"> 我能独立写出一个带循环和判断的函数。</label><br>
+<label><input type="checkbox"> 我能解释 NumPy 数组的 shape、索引、切片和逐元素运算。</label>
+</div>
+</div>
+</section>
+
+<section id="mc" class="section"><div class="panel"><h2>选择题 · 30题</h2><p class="muted">统一四选一。建议先完成一轮，再按错题回看知识点。</p><div id="mcbox"></div></section>
+<section id="list" class="section"><div class="panel"><h2>列表编程 · 10题</h2><p class="muted">从列表操作到循环、统计、筛选和综合处理。</p><div id="listbox"></div></section>
+<section id="dict" class="section"><div class="panel"><h2>字典与组合类型 · 5题</h2><div id="dictbox"></div></section>
+<section id="func" class="section"><div class="panel"><h2>函数编程 · 10题</h2><p class="muted">重点训练参数、return、变量作用域和函数组织能力。</p><div id="funcbox"></div></section>
+<section id="numpy" class="section"><div class="panel"><h2>NumPy代码解释 · 5题</h2><p class="muted">按“代码作用—执行过程—输出结果”组织答案。具体考点以老师讲授内容为准。</p><div id="numpybox"></div></section>
+<section id="check" class="section"><div class="panel"><h2>掌握情况</h2><p>勾选代表已经能够不看答案独立完成。</p><div class="progress"><div id="bar"></div></div><b id="pct">0%</b><div id="checks"></div></div></section>
+<footer>学习进度保存在当前浏览器（若浏览器允许本地存储）。建议每次完成一个专题后更新掌握情况。若老师未讲授某个 API 或知识点，以老师范围为准，不必为了做完题库而强行学习。</footer>
+</div></div></main>
+<script>
+const mc=[
+["基础","执行 x = [4, 8, 12, 16] 后，x[2] 的值是？",["4","8","12","16"],2,"列表索引从0开始，索引2对应第三个元素12。"],
+["基础","执行 a = [10, 20, 30, 40]；print(a[1:3])，输出是？",["[10, 20]","[20, 30]","[20, 30, 40]","[10, 20, 30]"],1,"切片左闭右开，包含索引1和2，不包含索引3。"],
+["基础","哪个语句可以在列表末尾添加元素 50？",["a.add(50)","a.append(50)","a.insert(50)","a.push(50)"],1,"append(x) 将一个元素追加到列表末尾。"],
+["基础","执行 a = [2, 4, 6]；a.pop() 后，a 的值是？",["[2, 4]","[4, 6]","[2, 6]","[2, 4, 6]"],0,"pop() 默认删除并返回最后一个元素6。"],
+["基础","执行 list(range(1, 6, 2)) 的结果是？",["[1, 2, 3, 4, 5]","[1, 3, 5]","[1, 3]","[2, 4, 6]"],1,"从1开始，每次增加2，终点6不包含在内。"],
+["基础","对于 nums = [3, 5, 7, 9]，len(nums) 的结果是？",["4","24","3","9"],0,"len 返回元素个数，列表中有4个元素。"],
+["基础","对于 nums = [3, 5, 7, 9]，sum(nums) 的结果是？",["4","20","24","9"],2,"sum 对列表数值求和：3+5+7+9=24。"],
+["基础","执行 a = [1, 2, 3]；b = a；b[0] = 9 后，a 是？",["[1, 2, 3]","[9, 2, 3]","[1, 9, 3]","报错"],1,"a 与 b 指向同一个列表对象，通过 b 修改会影响 a。"],
+["基础","字典 d = {'A': 2, 'B': 4}，表达式 d['B'] 的结果是？",["'B'","2","4","{'B': 4}"],2,"通过键 'B' 访问对应的值4。"],
+["基础","执行 for k in d:，默认遍历字典的什么？",["键","值","键和值组成的元组","字典长度"],0,"直接遍历字典默认逐个取得键。"],
+["基础","函数中 return 的主要作用是？",["只在屏幕显示内容","结束函数并返回结果","重复执行函数","定义变量"],1,"return 将结果交还调用处，并结束当前函数执行。"],
+["基础","函数定义的正确写法是？",["function f(x):","def f(x):","func f(x):","f(x) def:"],1,"Python 使用 def 关键字定义函数，函数头以冒号结束。"],
+["基础","执行 range(4) 会依次产生哪些整数？",["1,2,3,4","0,1,2,3","0,1,2,3,4","1,2,3"],1,"range(4) 从0开始，不包含终点4。"],
+["基础","表达式 7 // 2 的结果是？",["3.5","3","4","1"],1,"// 是整除运算，结果为商的整数部分3。"],
+["基础","表达式 7 % 2 的结果是？",["3","3.5","1","0"],2,"% 返回除法的余数，7除以2余1。"],
+["基础","下列哪一个是 Python 的比较相等运算符？",["=","==",":=","!="],1,"== 判断两边的值是否相等；= 用于赋值。"],
+["基础","字符串 'Python' 的长度是？",["5","6","7","8"],1,"P、y、t、h、o、n 共6个字符。"],
+["基础","执行 s = 'ABCDE'；s[-1] 得到？",["A","B","D","E"],3,"负索引-1表示最后一个字符。"],
+["进阶","执行 a = [1, 2, 3, 4, 5]；a[::2] 的结果是？",["[1, 2]","[1, 3, 5]","[2, 4]","[5, 3, 1]"],1,"步长为2，从索引0开始取元素。"],
+["进阶","下列哪种写法可以删除列表 a 中索引为1的元素？",["a.remove(1)","del a[1]","a.pop(1, 0)","a.delete(1)"],1,"del a[1] 按索引删除；remove(1) 删除值为1的元素。"],
+["进阶","执行 d = {}；d['内科'] = 1；d['内科'] += 1 后，d['内科'] 是？",["0","1","2","报错"],2,"第一次赋值为1，随后在原值基础上加1，得到2。"],
+["进阶","统计列表中元素出现次数时，count += 1 通常表示？",["把当前元素加到总和","符合条件的次数加1","列表长度减1","当前元素乘以1"],1,"count 是计数器，每发现一个符合条件的元素就加1。"],
+["进阶","若 nums 有5个元素，遍历相邻元素 nums[i] 与 nums[i+1]，合适的循环范围是？",["range(len(nums))","range(len(nums)+1)","range(len(nums)-1)","range(1, len(nums)+1)"],2,"最后一次 i+1 不能越界，因此 i 最大为 len(nums)-2。"],
+["进阶","函数 def f(x): y=x*2；return y，调用 f(5) 的结果是？",["5","10","25","None"],1,"参数x接收5，计算5乘2并返回10。"],
+["进阶","若函数内部执行 print(x)，但没有 return x，调用函数的返回值通常是？",["屏幕显示的数字","字符串x","None","自动返回0"],2,"没有显式 return 值时，函数默认返回 None；print 只是显示。"],
+["进阶","下列哪项能正确计算列表 nums 的平均值？",["len(nums)/sum(nums)","sum(nums)/len(nums)","sum(nums)*len(nums)","len(nums)-sum(nums)"],1,"平均值等于总和除以元素个数。"],
+["进阶","NumPy数组 a = np.array([1,2,3])，执行 a*2 的结果是？",["[1,2,3,2]","[2,4,6]","12","报错"],1,"数组与标量相乘会逐元素进行运算。"],
+["进阶","二维数组 a 的 shape 为 (3, 4)，表示？",["3列4行","3行4列","共3个元素","4维数组"],1,"shape 按各维度长度排列，二维情况下是行数、列数。"],
+["进阶","NumPy数组 a = np.array([2,4,6,8])，a.mean() 的结果是？",["4","5","6","20"],1,"平均值为(2+4+6+8)/4=5。"],
+["综合","若要统计 nums 中大于平均值的元素个数，下面哪种变量应在循环中每遇到一个符合条件的元素就加1？",["total","count","avg","length"],1,"count 记录满足条件的元素个数；total 通常用于累加数值。"]
+];
+const written={
+list:[
+["基础","L1｜列表元素修改","将 nums = [6, 12, 18, 24] 中第二个元素修改为99，并输出列表。","nums[1] = 99\nprint(nums)","索引从0开始，第二个元素索引为1。"],
+["基础","L2｜列表添加与删除","给定 a = [10, 20, 30]，在末尾添加40，再删除第一个元素。","a.append(40)\ndel a[0]\nprint(a)","结果为 [20, 30, 40]。"],
+["基础","L3｜切片","从 a = [5, 10, 15, 20, 25, 30] 中取出 [10, 15, 20, 25]。","part = a[1:5]","切片右端点不包含，因此结束索引写5。"],
+["基础","L4｜遍历输出","使用 for 循环逐个输出列表 [3, 6, 9, 12] 中的元素。","for i in nums:\n    print(i)","i 每次接收列表中的一个元素。"],
+["进阶","L5｜计算总和","不使用 sum()，用循环计算 scores = [76, 82, 91, 68] 的总分。","total = 0\nfor score in scores:\n    total += score\nprint(total)","total 保存累计总和，最终为317。"],
+["进阶","L6｜统计偶数","统计 nums = [3, 8, 10, 5, 12, 7] 中偶数的个数。","count = 0\nfor i in nums:\n    if i % 2 == 0:\n        count += 1\nprint(count)","偶数除以2余数为0，符合条件的有8、10、12，共3个。"],
+["进阶","L7｜最大值","不使用 max()，通过循环找出 nums = [14, 7, 29, 18, 23] 的最大值。","max_num = nums[0]\nfor i in nums:\n    if i > max_num:\n        max_num = i\nprint(max_num)","先用第一个元素作暂定最大值，发现更大的再更新。"],
+["进阶","L8｜相邻元素比较","遍历 a = [4, 9, 6, 12]，输出所有满足 a[i] < a[i+1] 的相邻数对。","for i in range(len(a)-1):\n    if a[i] < a[i+1]:\n        print(a[i], a[i+1])","循环到 len(a)-2，避免访问越界的 a[i+1]。"],
+["综合","L9｜筛选新列表","从 temps = [18, 26, 31, 22, 29, 16] 中筛选出不低于25的数，组成新列表 hot。","hot = []\nfor t in temps:\n    if t >= 25:\n        hot.append(t)","结果为 [26, 31, 29]，append 将符合条件的元素加入新列表。"],
+["综合","L10｜列表综合统计","给定 scores = [70, 85, 90, 65, 100]，用循环求总分，并统计不低于80分的人数。","total = 0\ncount = 0\nfor s in scores:\n    total += s\n    if s >= 80:\n        count += 1\nprint(total, count)","总分410，不低于80分的有3人。"]
+],
+dict:[
+["基础","D1｜访问与修改字典","建立字典 student，包含 name='Li'、age=18；把 age 修改为19并输出。","student = {'name':'Li', 'age':18}\nstudent['age'] = 19\nprint(student)","通过键访问或修改对应的值。"],
+["进阶","D2｜字典计数","用字典统计 ['眼科','内科','外科','内科','眼科','内科'] 中各科室出现次数。","counts = {}\nfor s in departments:\n    if s not in counts:\n        counts[s] = 1\n    else:\n        counts[s] += 1","s 是科室名称，counts[s] 是对应次数。"],
+["进阶","D3｜筛选字典","给定 cs = {'内科':3,'外科':1,'儿科':2}，输出次数大于等于2的科室名称。","for s in cs:\n    if cs[s] >= 2:\n        print(s)","遍历字典得到键s，用cs[s]读取对应数值。"],
+["综合","D4｜统计最高频类别","在完成类别计数后，如何遍历字典找出次数最多的类别？写出核心思路。","best = None\nmax_count = 0\nfor k in counts:\n    if counts[k] > max_count:\n        max_count = counts[k]\n        best = k","best 保存类别名称，max_count 保存目前最高次数。"],
+["综合","D5｜字典与列表组合","给定 students = [{'name':'A','score':80},{'name':'B','score':92}]，输出每位学生的姓名和成绩。","for stu in students:\n    print(stu['name'], stu['score'])","列表中的每个元素是一个字典，先遍历列表再通过键取值。"]
+],
+func:[
+["基础","F1｜定义并调用函数","定义 square(x)，返回x的平方，并调用 square(6)。","def square(x):\n    return x * x\nprint(square(6))","输出36。"],
+["基础","F2｜补全最大值更新","补全：if i > max_num: 下一行应写什么？","max_num = i","将当前较大的元素保存为新的最大值。"],
+["基础","F3｜理解return","写一个函数 double(x)，返回x乘2；再把 double(9) 的结果赋给 result。","def double(x):\n    return x * 2\nresult = double(9)","result 为18。"],
+["进阶","F4｜最小值函数","编写 min_value(nums)，使用循环返回列表最小值，不使用 min()。","def min_value(nums):\n    min_num = nums[0]\n    for i in nums:\n        if i < min_num:\n            min_num = i\n    return min_num","return 与 for 对齐，在所有元素比较完成后返回。"],
+["进阶","F5｜平均值函数","编写 average(nums)，返回列表平均值。","def average(nums):\n    avg = sum(nums) / len(nums)\n    return avg","参数nums接收列表，平均值是总和除以长度。"],
+["进阶","F6｜计数函数","编写 count_even(nums)，返回列表中偶数的个数。","def count_even(nums):\n    count = 0\n    for i in nums:\n        if i % 2 == 0:\n            count += 1\n    return count","计数变量初始化为0，符合条件时加1。"],
+["进阶","F7｜高于平均值的数量","编写 count_above_avg(nums)，返回大于平均值的元素个数。","def count_above_avg(nums):\n    avg = sum(nums) / len(nums)\n    count = 0\n    for i in nums:\n        if i > avg:\n            count += 1\n    return count","先计算平均值，再遍历计数；return 放在循环外。"],
+["综合","F8｜同时返回最大值与最小值","编写 get_range(nums)，返回最大值和最小值两个结果。","def get_range(nums):\n    max_num = nums[0]\n    min_num = nums[0]\n    for i in nums:\n        if i > max_num:\n            max_num = i\n        if i < min_num:\n            min_num = i\n    return max_num, min_num","返回两个值时可写 return max_num, min_num；调用时可用 a,b 接收。"],
+["综合","F9｜函数与列表筛选","编写 select_pass(scores)，返回所有不低于60分的成绩组成的新列表。","def select_pass(scores):\n    passed = []\n    for s in scores:\n        if s >= 60:\n            passed.append(s)\n    return passed","新列表在函数内部创建，符合条件时追加，最后返回列表。"],
+["综合","F10｜综合函数","编写 score_report(scores)，返回总分、平均分和及格人数三个结果（及格线60）。","def score_report(scores):\n    total = 0\n    passed = 0\n    for s in scores:\n        total += s\n        if s >= 60:\n            passed += 1\n    avg = total / len(scores)\n    return total, avg, passed","循环中同时累计总分与及格人数，循环后计算平均值，再一次返回三个结果。"]
+],
+numpy:[
+["基础","N1｜数组逐元素运算","解释：a=np.array([2,4,6])；print(a+3) 的输出和含义。","[5, 7, 9]。数组每个元素分别加3。","NumPy数组与标量运算通常逐元素进行。"],
+["基础","N2｜切片解释","解释：a=np.array([10,20,30,40,50])；print(a[1:4])。","输出 [20, 30, 40]。取索引1、2、3，不包含索引4。","切片遵循左闭右开。"],
+["进阶","N3｜均值与求和","解释：a=np.array([3,6,9])；print(a.sum())；print(a.mean())。","第一行输出18，是元素总和；第二行输出6.0，是平均值。","sum求和，mean求平均值。"],
+["进阶","N4｜二维数组索引","解释：a=np.array([[1,2,3],[4,5,6]])；print(a[1,0])。","输出4。索引[1,0]表示第2行第1列，索引从0开始。","先行索引，再列索引。"],
+["综合","N5｜shape与列切片","解释：a=np.array([[1,2],[3,4],[5,6]])；print(a.shape)；print(a[:,1])。","shape为(3,2)，表示3行2列；a[:,1]取所有行的第2列，结果[2,4,6]。","冒号表示该维度全部取，逗号分隔行与列索引。"]
+]};
+const escapeHTML = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const memory = {};
+const storage = { getItem(k){try{return localStorage.getItem(k)}catch{return memory[k]||null}},setItem(k,v){memory[k]=v;try{localStorage.setItem(k,v)}catch{}} };
+function nav(){document.querySelectorAll('.side button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.side button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.tab).classList.add('active')})}
+function renderMC(){let box=document.getElementById('mcbox');mc.forEach((q,i)=>{let el=document.createElement('div');el.className='q';let opts=q[2].map((o,j)=>`<label><input type="radio" name="m${i}" value="${j}"> ${'ABCD'[j]}. ${escapeHTML(o)}</label>`).join('');el.innerHTML=`<div class="qtop"><b>${i+1}. ${escapeHTML(q[1])}</b><span class="level">${q[0]}</span></div><div class="opts">${opts}</div><button class="action">提交答案</button><div class="feedback"></div><div class="explain">${escapeHTML(q[4])}</div>`;el.querySelector('button').onclick=()=>{let v=el.querySelector('input:checked'),f=el.querySelector('.feedback');if(!v){f.textContent='请先选择 A、B、C 或 D。';f.style.color='var(--amber)';return}let ok=+v.value===q[3];f.textContent=ok?'回答正确。':'回答不正确，请结合解析重新理解。';f.style.color=ok?'var(--green)':'var(--red)';el.querySelector('.explain').classList.add('show')};box.appendChild(el)})}
+function renderWritten(id,data){let box=document.getElementById(id);data.forEach((q,i)=>{let el=document.createElement('div');el.className='q';el.innerHTML=`<div class="qtop"><b>${escapeHTML(q[1])}</b><span class="level">${q[0]}</span></div><p>${escapeHTML(q[2])}</p><textarea placeholder="在这里写你的代码或解释……"></textarea><button class="action secondary">查看参考答案与解析</button><div class="explain"><div class="code"></div><p>${escapeHTML(q[4])}</p></div>`;el.querySelector('.code').textContent=q[3];el.querySelector('button').onclick=()=>el.querySelector('.explain').classList.toggle('show');box.appendChild(el)})}
+nav();renderMC();renderWritten('listbox',written.list);renderWritten('dictbox',written.dict);renderWritten('funcbox',written.func);renderWritten('numpybox',written.numpy);
+const tasks=['我能正确判断列表索引、切片和修改结果','我能用循环完成列表累加、计数和筛选','我能独立完成列表最大值、最小值和相邻比较','我能使用字典统计类别次数','我能独立定义函数并正确调用','我能区分print与return并放对return缩进','我能独立完成至少3道函数综合题','我能逐行解释老师练习中的NumPy代码'];let checks=document.getElementById('checks');tasks.forEach((t,i)=>{let l=document.createElement('label');l.className='checkrow';l.innerHTML=`<input type="checkbox"> ${t}`;let c=l.querySelector('input');c.checked=storage.getItem('pyv3_'+i)==='1';c.onchange=()=>{storage.setItem('pyv3_'+i,c.checked?'1':'0');upd()};checks.appendChild(l)});function upd(){let all=[...checks.querySelectorAll('input')],n=all.filter(x=>x.checked).length;document.getElementById('bar').style.width=n/all.length*100+'%';document.getElementById('pct').textContent=Math.round(n/all.length*100)+'% 已掌握（'+n+'/'+all.length+'）'}upd();
+</script></body></html>
